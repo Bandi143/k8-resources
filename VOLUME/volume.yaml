@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: apiVersion: v1
+kind: Pod
+metadata:
+  name: volume-demo-pod
+spec:
+  containers:
+    - name: app
+      image: nginx
+      volumeMounts:
+        - name: temp-volume
+          mountPath: /usr/share/nginx/html # container is mounted at this path
+  volumes:           #This creates a temporary directory when the Pod starts
+    - name: temp-volume
+      emptyDir: {}  
